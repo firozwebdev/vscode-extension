@@ -1,0 +1,333 @@
+{
+  "name": "ai-code-assistant",
+  "displayName": "AI Code Assistant Pro",
+  "description": "Powerful AI code assistant supporting both local and remote models with advanced features",
+  "version": "1.0.0",
+  "publisher": "ai-code-assistant",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "copilot",
+    "code completion",
+    "chat",
+    "local models",
+    "ollama",
+    "openai",
+    "claude"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiAssistant.generateCode",
+        "title": "Generate Code",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "aiAssistant.explainCode",
+        "title": "Explain Code",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "aiAssistant.refactorCode",
+        "title": "Refactor Code",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "aiAssistant.generateDocumentation",
+        "title": "Generate Documentation",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "aiAssistant.fixErrors",
+        "title": "Fix Errors",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "aiAssistant.switchModel",
+        "title": "Switch AI Model",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "aiAssistant.openChat",
+        "title": "Open AI Chat",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "aiAssistant.toggleInlineCompletions",
+        "title": "Toggle Inline Completions",
+        "category": "AI Assistant"
+      },
+      
+{
+  "command": "aiAssistant.testStatus",
+  "title": "Test Status",
+  "category": "AI Assistant",
+  "icon": "$(info)"
+}
+    ],
+    "keybindings": [
+      {
+        "command": "aiAssistant.generateCode",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g"
+      },
+      {
+        "command": "aiAssistant.explainCode",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e"
+      },
+      {
+        "command": "aiAssistant.openChat",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c"
+      }
+    ],
+    "views": {
+      "aiAssistant": [
+        {
+          "type": "webview",
+          "id": "aiAssistant.chatView",
+          "name": "AI Chat",
+          "when": "aiAssistant.enabled"
+        },
+        {
+          "id": "aiAssistant.modelsView",
+          "name": "Models",
+          "when": "aiAssistant.enabled"
+        },
+        {
+          "id": "aiAssistant.historyView",
+          "name": "History",
+          "when": "aiAssistant.enabled"
+        },
+        {
+          "id": "aiAssistant.settingsView",
+          "name": "Settings",
+          "when": "aiAssistant.enabled"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiAssistant",
+          "title": "AI Code Assistant",
+          "icon": "$(robot)"
+        },
+        {
+          "command": "aiAssistant.analyzeCode",
+          "title": "Analyze Code Quality",
+          "category": "AI Assistant"
+        },
+        {
+          "command": "aiAssistant.optimizeCode", 
+          "title": "Optimize Code",
+          "category": "AI Assistant"
+        },
+        {
+          "command": "aiAssistant.addComments",
+          "title": "Add Comments",
+          "category": "AI Assistant"
+        },
+        {
+          "command": "aiAssistant.createTests",
+          "title": "Generate Tests", 
+          "category": "AI Assistant"
+        },
+        {
+          "command": "aiAssistant.translateCode",
+          "title": "Translate to Another Language",
+          "category": "AI Assistant"
+        },
+        {
+          "command": "aiAssistant.reviewCode",
+          "title": "Review Code",
+          "category": "AI Assistant"
+        },
+        {
+          "command": "aiAssistant.refreshModels",
+          "title": "Refresh Models",
+          "category": "AI Assistant",
+          "icon": "$(refresh)"
+        },
+        {
+          "command": "aiAssistant.clearHistory",
+          "title": "Clear History", 
+          "category": "AI Assistant",
+          "icon": "$(clear-all)"
+        },
+        {
+          "command": "aiAssistant.exportSettings",
+          "title": "Export Settings",
+          "category": "AI Assistant", 
+          "icon": "$(export)"
+        },
+        {
+          "command": "aiAssistant.importSettings",
+          "title": "Import Settings",
+          "category": "AI Assistant",
+          "icon": "$(import)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Code Assistant",
+      "properties": {
+        "aiAssistant.activeModel": {
+          "type": "string",
+          "default": "openai-gpt-4",
+          "description": "Currently active AI model",
+          "enum": [
+            "openai-gpt-4",
+            "openai-gpt-3.5-turbo",
+            "claude-3-sonnet",
+            "claude-3-haiku",
+            "gemini-pro",
+            "local-ollama",
+            "local-llama-cpp"
+          ]
+        },
+        "aiAssistant.enableInlineCompletions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable inline code completions"
+        },
+        "aiAssistant.completionDelay": {
+          "type": "number",
+          "default": 300,
+          "description": "Delay in milliseconds before triggering completions"
+        },
+        "aiAssistant.maxTokens": {
+          "type": "number",
+          "default": 150,
+          "description": "Maximum tokens for completions"
+        },
+        "aiAssistant.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Temperature for AI responses (0 = deterministic, 2 = very creative)"
+        },
+        "aiAssistant.contextLines": {
+          "type": "number",
+          "default": 50,
+          "description": "Number of lines to include as context"
+        },
+        "aiAssistant.openai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key"
+        },
+        "aiAssistant.anthropic.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API Key"
+        },
+        "aiAssistant.google.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Google AI API Key"
+        },
+        "aiAssistant.ollama.endpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama server endpoint"
+        },
+        "aiAssistant.ollama.model": {
+          "type": "string",
+          "default": "codellama",
+          "description": "Ollama model name"
+        },
+        "aiAssistant.llamaCpp.endpoint": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "llama.cpp server endpoint"
+        },
+        "aiAssistant.enableCache": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable response caching"
+        },
+        "aiAssistant.cacheSize": {
+          "type": "number",
+          "default": 100,
+          "description": "Maximum number of cached responses"
+        }
+      }
+    },
+    "menus": {
+  "editor/context": [
+    {
+      "command": "aiAssistant.explainCode",
+      "when": "editorHasSelection",
+      "group": "aiAssistant@1"
+    },
+    {
+      "command": "aiAssistant.refactorCode", 
+      "when": "editorHasSelection",
+      "group": "aiAssistant@2"
+    },
+    {
+      "command": "aiAssistant.generateDocumentation",
+      "when": "editorHasSelection", 
+      "group": "aiAssistant@3"
+    },
+    {
+      "command": "aiAssistant.reviewCode",
+      "when": "editorHasSelection",
+      "group": "aiAssistant@4"
+    }
+  ],
+  "view/title": [
+    {
+      "command": "aiAssistant.refreshModels",
+      "when": "view == aiAssistant.modelsView",
+      "group": "navigation"
+    },
+    {
+      "command": "aiAssistant.clearHistory", 
+      "when": "view == aiAssistant.historyView",
+      "group": "navigation"
+    }
+  ]
+}
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4",
+    "@vscode/test-electron": "^2.2.0",
+    "@vscode/vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "crypto": "^1.0.1",
+    "node-fetch": "^3.3.0",
+    "ws": "^8.14.0"
+  }
+}
